@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - JUST PREMIUM JOBS</title>
+    <style>
+        /* Reuse styles from main page and add job detail specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles (same as main page) */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Theme Toggle Button (same as main page) */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            width: 60px;
+            height: 32px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle::before {
+            content: '🌙';
+            left: auto;
+            right: 6px;
+        }
+
+        body.dark-mode .theme-toggle::after {
+            transform: translateX(28px);
+            background: linear-gradient(45deg, #4c6ef5, #7c3aed);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(45, 45, 68, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Job Detail Styles */
+        .job-detail {
+            padding: 150px 0 50px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .job-detail {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .job-main {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        body.dark-mode .job-main {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .job-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .job-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .job-title {
+            color: #e0e0e0;
+        }
+
+        .job-company {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .job-company {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        body.dark-mode .job-meta-item {
+            color: rgba(224, 224, 224, 0.7);
+            background: rgba(45, 45, 68, 0.5);
+        }
+
+        .job-meta-item i {
+            margin-right: 0.5rem;
+            color: #4ecdc4;
+        }
+
+        .job-content h3 {
+            color: white;
+            margin: 2rem 0 1rem;
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .job-content h3 {
+            color: #e0e0e0;
+        }
+
+        .job-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .job-content p {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .job-content ul {
+            margin: 1rem 0 1rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        body.dark-mode .job-content ul {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .job-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .job-tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .job-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .apply-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .apply-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .apply-card h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .apply-card h3 {
+            color: #e0e0e0;
+        }
+
+        .salary {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .salary {
+            color: #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: rgba(224, 224, 224, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .company-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        body.dark-mode .company-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .company-name {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        body.dark-mode .company-name {
+            color: #e0e0e0;
+        }
+
+        .company-meta {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .company-meta {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .company-info p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .company-info p {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .company-link {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .company-link:hover {
+            text-decoration: underline;
+        }
+
+        .similar-jobs {
+            margin-top: 3rem;
+        }
+
+        .similar-jobs h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        body.dark-mode .similar-jobs h2 {
+            color: #e0e0e0;
+        }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .similar-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        body.dark-mode .similar-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .similar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .similar-title {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .similar-title {
+            color: #e0e0e0;
+        }
+
+        .similar-company {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .similar-company {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .similar-salary {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .similar-salary {
+            color: #e0e0e0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .job-avatar {
+                margin-bottom: 1rem;
+            }
+
+            .job-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="indexx.html" class="logo">J.P.J</a>
+                <ul class="nav-links">
+                    <li><a href="jobs.html">Find Jobs</a></li>
+                    <li><a href="#talent">Find Talent</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"></div>
+                    <a href="login.html" class="btn btn-outline">Sign In</a>
+                    <a href="newindex.html" class="btn btn-primary">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="job-detail">
+        <div class="container">
+            <div class="job-main">
+                <div class="job-header">
+                    <div class="job-avatar" id="jobAvatar">T</div>
+                    <div>
+                        <h1 class="job-title" id="jobTitle">Senior React Developer</h1>
+                        <p class="job-company" id="jobCompany">TechCorp Inc. • <span id="jobLocation">Remote</span></p>
+                        <div class="job-meta" id="jobMeta">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="job-content">
+                    <h3>Job Description</h3>
+                    <p id="jobDescription">We're looking for an experienced React developer to join our team. You'll be responsible for building and maintaining our web applications using React, TypeScript, and modern frontend tools.</p>
+                    
+                    <h3>Responsibilities</h3>
+                    <ul id="jobResponsibilities">
+                        <!-- Filled by JavaScript -->
+                    </ul>
+                    
+                    <h3>Requirements</h3>
+                    <ul id="jobRequirements">
+                        <!-- Filled by JavaScript -->
+                    </ul>
+                    
+                    <h3>Benefits</h3>
+                    <ul id="jobBenefits">
+                        <!-- Filled by JavaScript -->
+                    </ul>
+                    
+                    <div class="job-tags" id="jobTags">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-sidebar">
+                <div class="apply-card">
+                    <h3>Apply for this position</h3>
+                    <p class="salary" id="jobSalary">$90,000 - $120,000</p>
+                    <button class="btn btn-primary" id="applyBtn">Apply Now</button>
+                    <button class="btn btn-outline">Save Job</button>
+                </div>
+
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-logo">T</div>
+                        <div>
+                            <h4 class="company-name" id="companyName">TechCorp Inc.</h4>
+                            <p class="company-meta">Technology • 200+ employees</p>
+                        </div>
+                    </div>
+                    <div class="company-info">
+                        <p id="companyDescription">TechCorp is a leading technology company specializing in web and mobile applications. We're passionate about creating innovative solutions that make a difference.</p>
+                        <a href="#" class="company-link">View company profile →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="similar-jobs">
+        <div class="container">
+            <h2>Similar Jobs</h2>
+            <div class="similar-grid" id="similarJobs">
+                <!-- Filled by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Add click animation
+            themeToggle.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 100);
+            }, 100);
+            
+            // Save theme preference
+            const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+        });
+
+        // Get job data from localStorage
+        const job = JSON.parse(localStorage.getItem('selectedJob')) || {
+            id: 1,
+            title: "Senior React Developer",
+            company: "TechCorp Inc.",
+            location: "Remote",
+            type: "full-time",
+            salary: "$90,000 - $120,000",
+            description: "We're looking for an experienced React developer to join our team. You'll be responsible for building and maintaining our web applications using React, TypeScript, and modern frontend tools.",
+            responsibilities: [
+                "Develop new user-facing features using React.js",
+                "Build reusable components and front-end libraries for future use",
+                "Translate designs and wireframes into high-quality code",
+                "Optimize components for maximum performance across devices and browsers"
+            ],
+            requirements: [
+                "3+ years of experience with React.js",
+                "Strong proficiency in JavaScript, including DOM manipulation",
+                "Experience with popular React workflows (such as Redux)",
+                "Familiarity with modern front-end build pipelines and tools"
+            ],
+            benefits: [
+                "Competitive salary and equity",
+                "Flexible work hours and remote work options",
+                "Health, dental, and vision insurance",
+                "Professional development budget"
+            ],
+            tags: ["React", "TypeScript", "Redux", "Frontend"],
+            posted: "2 days ago"
+        };
+
+        // Similar jobs data
+        const similarJobs = [
+            {
+                id: 3,
+                title: "Frontend Engineer (React)",
+                company: "WebSolutions",
+                location: "Remote",
+                type: "full-time",
+                salary: "$85,000 - $110,000",
+                tags: ["React", "JavaScript", "CSS"]
+            },
+            {
+                id: 7,
+                title: "JavaScript Developer",
+                company: "DigitalAgency",
+                location: "Austin, TX",
+                type: "full-time",
+                salary: "$75,000 - $95,000",
+                tags: ["JavaScript", "ES6", "jQuery"]
+            },
+            {
+                id: 8,
+                title: "UI Developer",
+                company: "DesignHub",
+                location: "Remote",
+                type: "contract",
+                salary: "$60 - $80 per hour",
+                tags: ["React", "UI", "CSS"]
+            }
+        ];
+
+        // Display job details
+        document.getElementById('jobTitle').textContent = job.title;
+        document.getElementById('jobCompany').textContent = job.company;
+        document.getElementById('jobLocation').textContent = job.location;
+        document.getElementById('jobDescription').textContent = job.description;
+        document.getElementById('jobSalary').textContent = job.salary;
+        document.getElementById('jobAvatar').textContent = job.company.charAt(0);
+        document.getElementById('companyName').textContent = job.company;
+
+        // Fill meta data
+        const jobMeta = document.getElementById('jobMeta');
+        jobMeta.innerHTML = `
+            <div class="job-meta-item"><i>💼</i> ${job.type.replace('-', ' ')}</div>
+            <div class="job-meta-item"><i>📍</i> ${job.location}</div>
+            <div class="job-meta-item"><i>⏱️</i> ${job.posted}</div>
+        `;
+
+        // Fill responsibilities
+        const responsibilitiesList = document.getElementById('jobResponsibilities');
+        job.responsibilities.forEach(responsibility => {
+            const li = document.createElement('li');
+            li.textContent = responsibility;
+            responsibilitiesList.appendChild(li);
+        });
+
+        // Fill requirements
+        const requirementsList = document.getElementById('jobRequirements');
+        job.requirements.forEach(requirement => {
+            const li = document.createElement('li');
+            li.textContent = requirement;
+            requirementsList.appendChild(li);
+        });
+
+        // Fill benefits
+        const benefitsList = document.getElementById('jobBenefits');
+        job.benefits.forEach(benefit => {
+            const li = document.createElement('li');
+            li.textContent = benefit;
+            benefitsList.appendChild(li);
+        });
+
+        // Fill tags
+        const jobTags = document.getElementById('jobTags');
+        job.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'job-tag';
+            span.textContent = tag;
+            jobTags.appendChild(span);
+        });
+
+        // Display similar jobs
+        const similarJobsGrid = document.getElementById('similarJobs');
+        similarJobs.forEach(job => {
+            const card = document.createElement('div');
+            card.className = 'similar-card';
+            card.innerHTML = `
+                <h4 class="similar-title">${job.title}</h4>
+                <p class="similar-company">${job.company} • ${job.location}</p>
+                <div class="job-tags">
+                    ${job.tags.map(tag => `<span class="job-tag">${tag}</span>`).join('')}
+                </div>
+                <p class="similar-salary">${job.salary}</p>
+            `;
+            
+            card.addEventListener('click', () => {
+                localStorage.setItem('selectedJob', JSON.stringify(job));
+                window.location.reload();
+            });
+            
+            similarJobsGrid.appendChild(card);
+        });
+
+        // Apply button functionality
+        document.getElementById('applyBtn').addEventListener('click', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (isLoggedIn) {
+                alert(`Application submitted for ${job.title} at ${job.company}`);
+            } else {
+                localStorage.setItem('redirectAfterLogin', 'job-detail.html');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

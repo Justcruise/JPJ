@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - JUST PREMIUM JOBS</title>
+    <style>
+        /* Reuse styles from main page and add profile specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles (same as main page) */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Theme Toggle Button (same as main page) */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            width: 60px;
+            height: 32px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle::before {
+            content: '🌙';
+            left: auto;
+            right: 6px;
+        }
+
+        body.dark-mode .theme-toggle::after {
+            transform: translateX(28px);
+            background: linear-gradient(45deg, #4c6ef5, #7c3aed);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(45, 45, 68, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Profile Styles */
+        .profile {
+            padding: 150px 0 50px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .profile {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .profile-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .profile-name {
+            color: #e0e0e0;
+        }
+
+        .profile-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .profile-title {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .profile-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .profile-location {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .profile-location i {
+            margin-right: 0.5rem;
+            color: #4ecdc4;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        body.dark-mode .stat-number {
+            color: #e0e0e0;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .stat-label {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: rgba(224, 224, 224, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-skills {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        body.dark-mode .profile-skills {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .skills-title {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .skills-title {
+            color: #e0e0e0;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .profile-main {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        body.dark-mode .profile-main {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-section {
+            margin-bottom: 3rem;
+        }
+
+        .profile-section h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-mode .profile-section h2 {
+            color: #e0e0e0;
+            border-bottom-color: rgba(224, 224, 224, 0.2);
+        }
+
+        .profile-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .profile-section p {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .experience-item, 
+        body.dark-mode .education-item {
+            border-bottom-color: rgba(224, 224, 224, 0.1);
+        }
+
+        .experience-title, .education-title {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .experience-title,
+        body.dark-mode .education-title {
+            color: #e0e0e0;
+        }
+
+        .experience-company, .education-school {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .experience-company,
+        body.dark-mode .education-school {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .experience-duration, .education-duration {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .experience-duration,
+        body.dark-mode .education-duration {
+            color: rgba(224, 224, 224, 0.6);
+        }
+
+        .experience-description, .education-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        body.dark-mode .experience-description,
+        body.dark-mode .education-description {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .portfolio-item {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-image {
+            height: 150px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .portfolio-info {
+            padding: 1rem;
+        }
+
+        .portfolio-title {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .portfolio-title {
+            color: #e0e0e0;
+        }
+
+        .portfolio-link {
+            color: #4ecdc4;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .portfolio-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .profile-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="indexx.html" class="logo">J.P.J</a>
+                <ul class="nav-links">
+                    <li><a href="jobs.html">Find Jobs</a></li>
+                    <li><a href="#talent">Find Talent</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="post-job.html">Post-Job</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"></div>
+                    <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+                    <a href="#" class="btn btn-primary" id="logoutBtn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="profile">
+        <div class="container">
+            <div class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="profileAvatar">JD</div>
+                    <h2 class="profile-name" id="profileName">John Doe</h2>
+                    <p class="profile-title" id="profileTitle">Senior Frontend Developer</p>
+                    <div class="profile-location">
+                        <i>📍</i> <span id="profileLocation">San Francisco, CA</span>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="completedJobs">42</div>
+                            <div class="stat-label">Jobs Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="clientReviews">4.9</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary">Edit Profile</button>
+                    <button class="btn btn-outline">Share Profile</button>
+                </div>
+                
+                <div class="profile-skills">
+                    <h3 class="skills-title">Skills & Expertise</h3>
+                    <div class="skills-list" id="skillsList">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-main">
+                <div class="profile-section">
+                    <h2>About Me</h2>
+                    <p id="profileAbout">I'm a passionate frontend developer with over 5 years of experience building responsive and user-friendly web applications. I specialize in React, TypeScript, and modern JavaScript frameworks. I love solving complex problems and creating intuitive user experiences.</p>
+                </div>
+                
+                <div class="profile-section">
+                    <h2>Work Experience</h2>
+                    <div id="experienceList">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h2>Education</h2>
+                    <div id="educationList">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h2>Portfolio</h2>
+                    <p>Here are some of my recent projects:</p>
+                    <div class="portfolio-grid" id="portfolioGrid">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Add click animation
+            themeToggle.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 100);
+            }, 100);
+            
+            // Save theme preference
+            const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+        });
+
+       
+        // Sample profile data
+        const profileData = {
+            name: "Endurance",
+            title: "Senior Frontend Developer",
+            location: "San Francisco, CA",
+            about: "I'm a passionate frontend developer with over 5 years of experience building responsive and user-friendly web applications. I specialize in React, TypeScript, and modern JavaScript frameworks. I love solving complex problems and creating intuitive user experiences.",
+            skills: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Redux", "GraphQL", "Node.js", "UI/UX"],
+            experience: [
+                {
+                    title: "Senior Frontend Developer",
+                    company: "TechCorp Inc.",
+                    duration: "2019 - Present",
+                    description: "Lead the frontend development team, building scalable web applications using React and TypeScript. Implemented new features and optimized performance for better user experience."
+                },
+                {
+                    title: "Frontend Developer",
+                    company: "WebSolutions",
+                    duration: "2017 - 2019",
+                    description: "Developed and maintained client websites using modern JavaScript frameworks. Collaborated with designers to implement responsive UI components."
+                }
+            ],
+            education: [
+                {
+                    school: "Stanford University",
+                    degree: "Master's in Computer Science",
+                    duration: "2015 - 2017"
+                },
+                {
+                    school: "University of California",
+                    degree: "Bachelor's in Software Engineering",
+                    duration: "2011 - 2015"
+                }
+            ],
+            portfolio: [
+                {
+                    title: "E-commerce Platform",
+                    description: "A full-featured online store built with React and Node.js"
+                },
+                {
+                    title: "Task Management App",
+                    description: "Productivity application with real-time collaboration"
+                },
+                {
+                    title: "Weather Dashboard",
+                    description: "Interactive weather visualization with API integration"
+                }
+            ],
+            stats: {
+                completedJobs: 42,
+                clientReviews: 4.9
+            }
+        };
+
+        // Display profile data
+        document.getElementById('profileName').textContent = profileData.name;
+        document.getElementById('profileTitle').textContent = profileData.title;
+        document.getElementById('profileLocation').textContent = profileData.location;
+        document.getElementById('profileAbout').textContent = profileData.about;
+        document.getElementById('profileAvatar').textContent = profileData.name.split(' ').map(n => n[0]).join('');
+        document.getElementById('completedJobs').textContent = profileData.stats.completedJobs;
+        document.getElementById('clientReviews').textContent = profileData.stats.clientReviews;
+
+        // Display skills
+        const skillsList = document.getElementById('skillsList');
+        profileData.skills.forEach(skill => {
+            const skillTag = document.createElement('span');
+            skillTag.className = 'skill-tag';
+            skillTag.textContent = skill;
+            skillsList.appendChild(skillTag);
+        });
+
+        // Display experience
+        const experienceList = document.getElementById('experienceList');
+        profileData.experience.forEach(exp => {
+            const expItem = document.createElement('div');
+            expItem.className = 'experience-item';
+            expItem.innerHTML = `
+                <h3 class="experience-title">${exp.title}</h3>
+                <p class="experience-company">${exp.company}</p>
+                <p class="experience-duration">${exp.duration}</p>
+                <p class="experience-description">${exp.description}</p>
+            `;
+            experienceList.appendChild(expItem);
+        });
+
+        // Display education
+        const educationList = document.getElementById('educationList');
+        profileData.education.forEach(edu => {
+            const eduItem = document.createElement('div');
+            eduItem.className = 'education-item';
+            eduItem.innerHTML = `
+                <h3 class="education-title">${edu.degree}</h3>
+                <p class="education-school">${edu.school}</p>
+                <p class="education-duration">${edu.duration}</p>
+            `;
+            educationList.appendChild(eduItem);
+        });
+
+        // Display portfolio
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        profileData.portfolio.forEach(project => {
+            const projectItem = document.createElement('div');
+            projectItem.className = 'portfolio-item';
+            projectItem.innerHTML = `
+                <div class="portfolio-image">${project.title.charAt(0)}</div>
+                <div class="portfolio-info">
+                    <h4 class="portfolio-title">${project.title}</h4>
+                    <p>${project.description}</p>
+                    <a href="#" class="portfolio-link">View Project →</a>
+                </div>
+            `;
+            portfolioGrid.appendChild(projectItem);
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.setItem('isLoggedIn', 'false');
+            window.location.href = 'indexx.html';
+        });
+    </script>
+</body>
+</html>

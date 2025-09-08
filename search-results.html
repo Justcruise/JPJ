@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - JUST PREMIUM JOBS</title>
+    <style>
+        /* Reuse styles from main page and add search results specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles (same as main page) */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Theme Toggle Button (same as main page) */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            width: 60px;
+            height: 32px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle::before {
+            content: '🌙';
+            left: auto;
+            right: 6px;
+        }
+
+        body.dark-mode .theme-toggle::after {
+            transform: translateX(28px);
+            background: linear-gradient(45deg, #4c6ef5, #7c3aed);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(45, 45, 68, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Search Results Styles */
+        .search-results {
+            padding: 150px 0 50px;
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-title {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        body.dark-mode .search-title {
+            color: #e0e0e0;
+        }
+
+        .search-query {
+            color: #4ecdc4;
+            font-weight: 600;
+        }
+
+        .results-count {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        body.dark-mode .results-count {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .filter-btn {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-color: transparent;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        body.dark-mode .job-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .job-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .job-title {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        body.dark-mode .job-title {
+            color: #e0e0e0;
+        }
+
+        .job-company {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .job-company {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-mode .job-meta-item {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .job-meta-item i {
+            margin-right: 0.5rem;
+            color: #4ecdc4;
+        }
+
+        .job-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body.dark-mode .job-description {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .job-tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .job-salary {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        body.dark-mode .job-salary {
+            color: #e0e0e0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+
+        body.dark-mode .no-results {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .no-results-icon {
+            color: rgba(224, 224, 224, 0.5);
+        }
+
+        .no-results-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .no-results-title {
+            color: #e0e0e0;
+        }
+
+        .no-results-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body.dark-mode .no-results-text {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .page-btn {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-color: transparent;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .search-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="indexx.html" class="logo">J.P.J</a>
+                <ul class="nav-links">
+                    <li><a href="jobs.html">Find Jobs</a></li>
+                    <li><a href="#talent">Find Talent</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"></div>
+                    <a href="login.html" class="btn btn-outline">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="search-results">
+        <div class="container">
+            <div class="search-header">
+                <h1 class="search-title">Search Results for <span class="search-query" id="searchQuery">"React Developer"</span></h1>
+                <p class="results-count" id="resultsCount">24 jobs found</p>
+            </div>
+            
+            <div class="search-filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Full-time</button>
+                <button class="filter-btn">Part-time</button>
+                <button class="filter-btn">Contract</button>
+                <button class="filter-btn">Remote</button>
+            </div>
+            
+            <div class="job-grid" id="jobGrid">
+                <!-- Jobs will be loaded here via JavaScript -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn disabled"><</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">></button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Add click animation
+            themeToggle.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 100);
+            }, 100);
+            
+            // Save theme preference
+            const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+        });
+
+        // Get search query from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q') || 'React Developer';
+        document.getElementById('searchQuery').textContent = `"${query}"`;
+
+        // Sample job data (filtered by search query)
+        const allJobs = [
+            {
+                id: 1,
+                title: "Senior React Developer",
+                company: "TechCorp Inc.",
+                location: "Remote",
+                type: "full-time",
+                salary: "$90,000 - $120,000",
+                description: "We're looking for an experienced React developer to join our team. You'll be responsible for building and maintaining our web applications using React, TypeScript, and modern frontend tools.",
+                tags: ["React", "TypeScript", "Redux", "Frontend"],
+                posted: "2 days ago"
+            },
+            {
+                id: 2,
+                title: "Frontend Engineer (React)",
+                company: "WebSolutions",
+                location: "San Francisco, CA",
+                type: "full-time",
+                salary: "$85,000 - $110,000",
+                description: "Join our frontend team to build responsive user interfaces with React and modern JavaScript frameworks. Experience with state management and API integration required.",
+                tags: ["React", "JavaScript", "CSS", "API"],
+                posted: "1 week ago"
+            },
+            {
+                id: 3,
+                title: "React Native Developer",
+                company: "MobileFirst",
+                location: "Remote",
+                type: "contract",
+                salary: "$70 - $90 per hour",
+                description: "Looking for a React Native developer to help build our cross-platform mobile application. Must have experience with native modules and mobile UI/UX best practices.",
+                tags: ["React Native", "Mobile", "iOS", "Android"],
+                posted: "3 days ago"
+            },
+            {
+                id: 4,
+                title: "JavaScript Engineer",
+                company: "CodeCraft",
+                location: "New York, NY",
+                type: "full-time",
+                salary: "$95,000 - $125,000",
+                description: "We need a skilled JavaScript engineer to work on our core product. Strong knowledge of React, Node.js, and modern JavaScript is required.",
+                tags: ["JavaScript", "React", "Node.js", "Fullstack"],
+                posted: "5 days ago"
+            },
+            {
+                id: 5,
+                title: "UI Developer",
+                company: "DesignHub",
+                location: "Remote",
+                type: "part-time",
+                salary: "$50 - $70 per hour",
+                description: "Join our design team to implement beautiful user interfaces with React and CSS-in-JS solutions. Eye for design and attention to detail required.",
+                tags: ["React", "UI", "CSS", "Design"],
+                posted: "1 day ago"
+            },
+            {
+                id: 6,
+                title: "Fullstack Developer",
+                company: "DevStudio",
+                location: "Austin, TX",
+                type: "full-time",
+                salary: "$100,000 - $130,000",
+                description: "Looking for a fullstack developer with React frontend and Node.js backend experience. Knowledge of databases and cloud services is a plus.",
+                tags: ["React", "Node.js", "Fullstack", "AWS"],
+                posted: "2 weeks ago"
+            }
+        ];
+
+        // Filter jobs based on search query
+        const filteredJobs = allJobs.filter(job => 
+            job.title.toLowerCase().includes(query.toLowerCase()) || 
+            job.company.toLowerCase().includes(query.toLowerCase()) ||
+            job.tags.some(tag => tag.toLowerCase().includes(query.toLowerCase()))
+        );
+
+        // Display search results
+        const jobGrid = document.getElementById('jobGrid');
+        const resultsCount = document.getElementById('resultsCount');
+        
+        function displayJobs(jobsToDisplay) {
+            jobGrid.innerHTML = '';
+            
+            if (jobsToDisplay.length === 0) {
+                jobGrid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <h3 class="no-results-title">No jobs found</h3>
+                        <p class="no-results-text">We couldn't find any jobs matching your search. Try adjusting your filters or search terms.</p>
+                        <a href="jobs.html" class="btn btn-primary">Browse All Jobs</a>
+                    </div>
+                `;
+                resultsCount.textContent = "0 jobs found";
+                return;
+            }
+            
+            resultsCount.textContent = `${jobsToDisplay.length} ${jobsToDisplay.length === 1 ? 'job' : 'jobs'} found`;
+            
+            jobsToDisplay.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.innerHTML = `
+                    <div class="job-header">
+                        <div class="job-avatar">${job.company.charAt(0)}</div>
+                        <div>
+                            <h3 class="job-title">${job.title}</h3>
+                            <p class="job-company">${job.company} • ${job.location}</p>
+                        </div>
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-meta-item"><i>💼</i> ${job.type.replace('-', ' ')}</span>
+                        <span class="job-meta-item"><i>⏱️</i> ${job.posted}</span>
+                    </div>
+                    <p class="job-description">${job.description}</p>
+                    <div class="job-tags">
+                        ${job.tags.map(tag => `<span class="job-tag">${tag}</span>`).join('')}
+                    </div>
+                    <p class="job-salary">${job.salary}</p>
+                `;
+                
+                jobCard.addEventListener('click', () => {
+                    localStorage.setItem('selectedJob', JSON.stringify(job));
+                    window.location.href = 'job-detail.html';
+                });
+                
+                jobGrid.appendChild(jobCard);
+            });
+        }
+
+        // Initialize with filtered jobs
+        displayJobs(filteredJobs);
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active filter button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Filter jobs
+                const filter = button.textContent.toLowerCase();
+                if (filter === 'all') {
+                    displayJobs(filteredJobs);
+                } else if (filter === 'remote') {
+                    const remoteJobs = filteredJobs.filter(job => 
+                        job.location.toLowerCase().includes('remote')
+                    );
+                    displayJobs(remoteJobs);
+                } else {
+                    const filtered = filteredJobs.filter(job => 
+                        job.type.toLowerCase() === filter
+                    );
+                    displayJobs(filtered);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

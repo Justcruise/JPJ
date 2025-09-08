@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - JUST PREMIUM JOBS</title>
+    <style>
+        /* Reuse styles from main page and add post job specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles (same as main page) */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Theme Toggle Button (same as main page) */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            width: 60px;
+            height: 32px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle::before {
+            content: '🌙';
+            left: auto;
+            right: 6px;
+        }
+
+        body.dark-mode .theme-toggle::after {
+            transform: translateX(28px);
+            background: linear-gradient(45deg, #4c6ef5, #7c3aed);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(45, 45, 68, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Post Job Styles */
+        .post-job {
+            padding: 150px 0 50px;
+        }
+
+        .post-job-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .post-job-title {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .post-job-title {
+            color: #e0e0e0;
+        }
+
+        .post-job-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .post-job-subtitle {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .job-form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .job-form-container {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .step-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .step-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .step-title {
+            color: #e0e0e0;
+        }
+
+        .step-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        body.dark-mode .step-subtitle {
+            color: rgba(224, 224, 224, 0.6);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .form-group label {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .form-control {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.3);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .form-footer {
+            border-top-color: rgba(224, 224, 224, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: rgba(224, 224, 224, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            gap: 1rem;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .step {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .step.active {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-color: transparent;
+            transform: scale(1.1);
+        }
+
+        .step.completed {
+            background: rgba(78, 205, 196, 0.2);
+            border-color: rgba(78, 205, 196, 0.3);
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        body.dark-mode .step::after {
+            background: rgba(224, 224, 224, 0.3);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step.active::after {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        }
+
+        .step-text {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+        }
+
+        body.dark-mode .step-text {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .step.active .step-text {
+            color: white;
+            font-weight: 500;
+        }
+
+        body.dark-mode .step.active .step-text {
+            color: #e0e0e0;
+        }
+
+        .tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem;
+            min-height: 50px;
+        }
+
+        body.dark-mode .tag-input {
+            background: rgba(45, 45, 68, 0.5);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .tag {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag-remove {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .tag-input input {
+            flex: 1;
+            min-width: 100px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        body.dark-mode .tag-input input {
+            color: #e0e0e0;
+        }
+
+        .preview-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        body.dark-mode .preview-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .preview-title {
+            color: #e0e0e0;
+        }
+
+        .preview-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-mode .preview-meta {
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        .preview-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .preview-description {
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .preview-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .job-form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .post-job-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="indexx.html" class="logo">J.P.J</a>
+                <ul class="nav-links">
+                    <li><a href="jobs.html">Find Jobs</a></li>
+                    <li><a href="#talent">Find Talent</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"></div>
+                    <a href="profile.html" class="btn btn-outline">Profile</a>
+                    <a href="#" class="btn btn-primary" id="logoutBtn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="post-job">
+        <div class="container">
+            <div class="post-job-header">
+                <h1 class="post-job-title">Post a New Job</h1>
+                <p class="post-job-subtitle">Fill out the form below to post your job listing and start attracting top talent from around the world.</p>
+            </div>
+            
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <span>1</span>
+                    <span class="step-text">Job Details</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span>2</span>
+                    <span class="step-text">Requirements</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span>3</span>
+                    <span class="step-text">Preview</span>
+                </div>
+            </div>
+            
+            <div class="job-form-container">
+                <form id="jobForm">
+                    <!-- Step 1: Job Details -->
+                    <div class="form-step active" data-step="1">
+                        <div class="step-header">
+                            <h2 class="step-title">Job Details</h2>
+                            <p class="step-subtitle">Tell us about the position you're hiring for</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title *</label>
+                            <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Senior React Developer" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobCompany">Company Name *</label>
+                            <input type="text" id="jobCompany" class="form-control" placeholder="Your company name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobType">Job Type *</label>
+                                <select id="jobType" class="form-control" required>
+                                    <option value="">Select job type</option>
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="freelance">Freelance</option>
+                                    <option value="internship">Internship</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobLocation">Location *</label>
+                                <input type="text" id="jobLocation" class="form-control" placeholder="e.g. Remote, New York, etc." required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobSalaryMin">Salary Range (Min)</label>
+                                <input type="number" id="jobSalaryMin" class="form-control" placeholder="Minimum salary">
+                            </div>
+                            <div class="form-group">
+                                <label for="jobSalaryMax">Salary Range (Max)</label>
+                                <input type="number" id="jobSalaryMax" class="form-control" placeholder="Maximum salary">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobDescription">Job Description *</label>
+                            <textarea id="jobDescription" class="form-control" placeholder="Describe the responsibilities and duties of the position" required></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="button" class="btn btn-outline" disabled>Previous</button>
+                            <button type="button" class="btn btn-primary next-step">Next: Requirements</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Requirements -->
+                    <div class="form-step" data-step="2">
+                        <div class="step-header">
+                            <h2 class="step-title">Requirements & Skills</h2>
+                            <p class="step-subtitle">Specify what you're looking for in candidates</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobResponsibilities">Responsibilities *</label>
+                            <textarea id="jobResponsibilities" class="form-control" placeholder="List the key responsibilities of the role (one per line)" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobRequirements">Requirements *</label>
+                            <textarea id="jobRequirements" class="form-control" placeholder="List the required qualifications and experience (one per line)" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobBenefits">Benefits (Optional)</label>
+                            <textarea id="jobBenefits" class="form-control" placeholder="List any benefits or perks you offer (one per line)"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobSkills">Skills & Tags</label>
+                            <div class="tag-input" id="tagInput">
+                                <!-- Tags will be added here -->
+                                <input type="text" id="jobSkillsInput" placeholder="Add skills (press Enter to add)">
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="button" class="btn btn-outline prev-step">Previous</button>
+                            <button type="button" class="btn btn-primary next-step">Next: Preview</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Preview -->
+                    <div class="form-step" data-step="3">
+                        <div class="step-header">
+                            <h2 class="step-title">Preview Your Job</h2>
+                            <p class="step-subtitle">Review your job posting before publishing</p>
+                        </div>
+                        
+                        <div class="preview-card" id="jobPreview">
+                            <h3 class="preview-title" id="previewTitle">Senior React Developer</h3>
+                            <div class="preview-meta">
+                                <span id="previewCompany">TechCorp Inc.</span>
+                                <span>•</span>
+                                <span id="previewLocation">Remote</span>
+                                <span>•</span>
+                                <span id="previewType">Full-time</span>
+                            </div>
+                            <div class="preview-meta">
+                                <span id="previewSalary">$90,000 - $120,000</span>
+                            </div>
+                            <div class="preview-description" id="previewDescription">
+                                We're looking for an experienced React developer to join our team. You'll be responsible for building and maintaining our web applications using React, TypeScript, and modern frontend tools.
+                            </div>
+                            <h4>Responsibilities</h4>
+                            <ul id="previewResponsibilities">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                            <h4>Requirements</h4>
+                            <ul id="previewRequirements">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                            <h4>Benefits</h4>
+                            <ul id="previewBenefits">
+                                <!-- Filled by JavaScript -->
+                            </ul>
+                            <div class="preview-tags" id="previewTags">
+                                <!-- Filled by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="button" class="btn btn-outline prev-step">Previous</button>
+                            <button type="submit" class="btn btn-primary">Post Job</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light mode
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Add click animation
+            themeToggle.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 100);
+            }, 100);
+            
+            // Save theme preference
+            const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentTheme);
+        });
+
+        // Check if user is logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        if (!isLoggedIn) {
+            localStorage.setItem('redirectAfterLogin', 'post-job.html');
+            window.location.href = 'login.html';
+        }
+
+        // Form steps functionality
+        const steps = document.querySelectorAll('.form-step');
+        const stepIndicators = document.querySelectorAll('.step-indicator .step');
+        const nextButtons = document.querySelectorAll('.next-step');
+        const prevButtons = document.querySelectorAll('.prev-step');
+        let currentStep = 1;
+
+        function showStep(stepNumber) {
+            // Hide all steps
+            steps.forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            document.querySelector(`.form-step[data-step="${stepNumber}"]`).classList.add('active');
+            
+            // Update step indicators
+            stepIndicators.forEach(indicator => {
+                indicator.classList.remove('active');
+                if (parseInt(indicator.dataset.step) < stepNumber) {
+                    indicator.classList.add('completed');
+                } else if (parseInt(indicator.dataset.step) === stepNumber) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('completed');
+                }
+            });
+            
+            currentStep = stepNumber;
+        }
+
+        nextButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (validateStep(currentStep)) {
+                    updatePreview();
+                    showStep(currentStep + 1);
+                }
+            });
+        });
+
+        prevButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                showStep(currentStep - 1);
+            });
+        });
+
+        function validateStep(stepNumber) {
+            let isValid = true;
+            
+            if (stepNumber === 1) {
+                const requiredFields = ['jobTitle', 'jobCompany', 'jobType', 'jobLocation', 'jobDescription'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#ff6b6b';
+                        isValid = false;
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields');
+                }
+            } else if (stepNumber === 2) {
+                const requiredFields = ['jobResponsibilities', 'jobRequirements'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#ff6b6b';
+                        isValid = false;
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields');
+                }
+            }
+            
+            return isValid;
+        }
+
+        // Tags functionality
+        const tagInput = document.getElementById('tagInput');
+        const tagsInput = document.getElementById('jobSkillsInput');
+        let tags = [];
+
+        tagsInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                const tag = tagsInput.value.trim();
+                if (tag && !tags.includes(tag)) {
+                    tags.push(tag);
+                    renderTags();
+                    tagsInput.value = '';
+                }
+            }
+        });
+
+        function renderTags() {
+            tagInput.innerHTML = '';
+            tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.innerHTML = `
+                    ${tag}
+                    <button class="tag-remove" data-tag="${tag}">×</button>
+                `;
+                tagInput.appendChild(tagElement);
+            });
+            tagInput.appendChild(tagsInput);
+        }
+
+        tagInput.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tag-remove')) {
+                const tagToRemove = e.target.dataset.tag;
+                tags = tags.filter(tag => tag !== tagToRemove);
+                renderTags();
+            }
+        });
+
+        // Update preview
+        function updatePreview() {
+            document.getElementById('previewTitle').textContent = document.getElementById('jobTitle').value;
+            document.getElementById('previewCompany').textContent = document.getElementById('jobCompany').value;
+            document.getElementById('previewLocation').textContent = document.getElementById('jobLocation').value;
+            
+            const jobType = document.getElementById('jobType').value;
+            document.getElementById('previewType').textContent = 
+                jobType === 'full-time' ? 'Full-time' :
+                jobType === 'part-time' ? 'Part-time' :
+                jobType === 'contract' ? 'Contract' :
+                jobType === 'freelance' ? 'Freelance' : 'Internship';
+            
+            const salaryMin = document.getElementById('jobSalaryMin').value;
+            const salaryMax = document.getElementById('jobSalaryMax').value;
+            if (salaryMin || salaryMax) {
+                document.getElementById('previewSalary').textContent = 
+                    `${salaryMin ? '$' + salaryMin : 'Negotiable'} - ${salaryMax ? '$' + salaryMax : 'Negotiable'}`;
+            } else {
+                document.getElementById('previewSalary').textContent = 'Negotiable';
+            }
+            
+            document.getElementById('previewDescription').textContent = document.getElementById('jobDescription').value;
+            
+            // Responsibilities
+            const responsibilitiesList = document.getElementById('previewResponsibilities');
+            responsibilitiesList.innerHTML = '';
+            const responsibilities = document.getElementById('jobResponsibilities').value.split('\n');
+            responsibilities.forEach(resp => {
+                if (resp.trim()) {
+                    const li = document.createElement('li');
+                    li.textContent = resp.trim();
+                    responsibilitiesList.appendChild(li);
+                }
+            });
+            
+            // Requirements
+            const requirementsList = document.getElementById('previewRequirements');
+            requirementsList.innerHTML = '';
+            const requirements = document.getElementById('jobRequirements').value.split('\n');
+            requirements.forEach(req => {
+                if (req.trim()) {
+                    const li = document.createElement('li');
+                    li.textContent = req.trim();
+                    requirementsList.appendChild(li);
+                }
+            });
+            
+            // Benefits
+            const benefitsList = document.getElementById('previewBenefits');
+            benefitsList.innerHTML = '';
+            const benefits = document.getElementById('jobBenefits').value.split('\n');
+            benefits.forEach(benefit => {
+                if (benefit.trim()) {
+                    const li = document.createElement('li');
+                    li.textContent = benefit.trim();
+                    benefitsList.appendChild(li);
+                }
+            });
+            
+            // Tags
+            const tagsContainer = document.getElementById('previewTags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.textContent = tag;
+                tagsContainer.appendChild(tagElement);
+            });
+        }
+
+        // Form submission
+        document.getElementById('jobForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Here you would typically submit the form to a backend
+            // For this frontend-only example, we'll simulate submission
+            
+            const submitBtn = document.querySelector('#jobForm button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span style="animation: spin 1s linear infinite;">↻</span> Posting Job...';
+            
+            setTimeout(() => {
+                // Create job object
+                const job = {
+                    id: Date.now(),
+                    title: document.getElementById('jobTitle').value,
+                    company: document.getElementById('jobCompany').value,
+                    location: document.getElementById('jobLocation').value,
+                    type: document.getElementById('jobType').value,
+                    salary: document.getElementById('previewSalary').textContent,
+                    description: document.getElementById('jobDescription').value,
+                    responsibilities: document.getElementById('jobResponsibilities').value.split('\n').filter(r => r.trim()),
+                    requirements: document.getElementById('jobRequirements').value.split('\n').filter(r => r.trim()),
+                    benefits: document.getElementById('jobBenefits').value.split('\n').filter(b => b.trim()),
+                    tags: tags,
+                    posted: 'Just now'
+                };
+                
+                // Save to localStorage (simulating backend)
+                const jobs = JSON.parse(localStorage.getItem('jobs') || [];
+                jobs.unshift(job);
+                localStorage.setItem('jobs', JSON.stringify(jobs));
+                
+                // Show success message
+                submitBtn.innerHTML = '✓ Job Posted!';
+                setTimeout(() => {
+                    window.location.href = 'jobs.html';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Add CSS for spinner animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.setItem('isLoggedIn', 'false');
+            window.location.href = 'indexx.html';
+        });
+    </script>
+</body>
+</html>
